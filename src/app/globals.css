@@ -1,0 +1,284 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--foreground));
+}
+
+/* Focus styles */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2;
+}
+
+/* Animation utilities */
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* PWA Install Button */
+.pwa-install-button {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pwa-install-button:hover {
+  background: hsl(var(--primary));
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* Signal strength indicators */
+.signal-strength-weak {
+  color: hsl(var(--destructive));
+}
+
+.signal-strength-medium {
+  color: hsl(var(--warning));
+}
+
+.signal-strength-strong {
+  color: hsl(var(--primary));
+}
+
+/* Time cone visualization */
+.time-cone-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.time-cone-layer {
+  position: absolute;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.time-cone-layer:hover {
+  opacity: 1;
+}
+
+/* Scenario matrix */
+.scenario-matrix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.scenario-quadrant {
+  padding: 1.5rem;
+  border: 2px solid hsl(var(--border));
+  border-radius: 8px;
+  background: hsl(var(--card));
+  transition: all 0.2s ease;
+}
+
+.scenario-quadrant:hover {
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 0 1px hsl(var(--primary));
+}
+
+/* Learning progress ring */
+.progress-ring {
+  transition: stroke-dasharray 0.5s ease-in-out;
+}
+
+.progress-ring-background {
+  stroke: hsl(var(--muted));
+}
+
+.progress-ring-progress {
+  stroke: hsl(var(--primary));
+}
+
+/* Socratic dialogue styles */
+.socratic-message {
+  @apply p-4 rounded-lg mb-4 max-w-3xl;
+}
+
+.socratic-question {
+  @apply bg-primary/10 border-l-4 border-primary text-primary-foreground;
+}
+
+.socratic-response {
+  @apply bg-muted/50 border-l-4 border-muted-foreground;
+}
+
+/* CIPHER signal categories */
+.cipher-contradiction {
+  @apply bg-red-100 text-red-800 border-red-200;
+}
+
+.cipher-inflection {
+  @apply bg-blue-100 text-blue-800 border-blue-200;
+}
+
+.cipher-practice {
+  @apply bg-green-100 text-green-800 border-green-200;
+}
+
+.cipher-hack {
+  @apply bg-purple-100 text-purple-800 border-purple-200;
+}
+
+.cipher-extreme {
+  @apply bg-orange-100 text-orange-800 border-orange-200;
+}
+
+.cipher-rarity {
+  @apply bg-pink-100 text-pink-800 border-pink-200;
+}
+
+/* Drag and drop styles */
+.draggable {
+  cursor: grab;
+  transition: transform 0.2s ease;
+}
+
+.draggable:active {
+  cursor: grabbing;
+}
+
+.draggable.dragging {
+  opacity: 0.5;
+  transform: rotate(5deg);
+}
+
+.drop-zone {
+  @apply border-2 border-dashed border-muted-foreground/25 rounded-lg p-4 transition-colors;
+}
+
+.drop-zone.active {
+  @apply border-primary bg-primary/5;
+}
+
+.drop-zone.hover {
+  @apply border-primary bg-primary/10;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .mobile-stack {
+    @apply flex-col space-y-4 space-x-0;
+  }
+  
+  .mobile-full {
+    @apply w-full;
+  }
+  
+  .mobile-hide {
+    @apply hidden;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-break {
+    page-break-before: always;
+  }
+}
